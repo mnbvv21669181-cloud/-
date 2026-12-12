@@ -142,7 +142,7 @@ var LV=["믿음조","소망조","사랑조","축복조","감사조"];
 var W1=[["✝️","Jesus","예수님"],["❤️","God’s love","하나님의 사랑"],["📖","the Bible","성경 말씀"],["⛪","this worship","오늘 예배"],["🏫","Happy School","해피스쿨"],["👨‍👩‍👧","my family","우리 가족"],["🧒","my friends","내 친구들"],["👩‍🏫","my teachers","선생님들"],["🍚","good food","맛있는 음식"],["🏠","my home","우리 집"],["🌏","God’s world","하나님이 만드신 세상"],["😊","good health","건강"],["🕊️","the Holy Spirit","성령님"],["🎁","a new week","새로운 한 주"],["🌈","a happy day","행복한 하루"],["🙏","answered prayers","응답해 주신 기도"]];
 var W2=[["❤️","love each other","서로 사랑하기"],["🤝","be kind","친절하기"],["🍪","share with friends","친구와 나누기"],["😄","be happy","행복하기"],["📖","read the Bible","성경 읽기"],["👂","listen to God’s word","말씀 잘 듣기"],["🙏","pray every day","매일 기도하기"],["✝️","be like Jesus","예수님처럼 되기"],["💪","stay healthy","건강하기"],["🦁","be brave","용기 내기"],["🕊️","make peace","평화 만들기"],["🙌","say thank you","고맙다고 말하기"],["👨‍👩‍👧","obey our parents","부모님 말씀 따르기"],["🗣️","tell others about Jesus","예수님을 전하기"],["🌟","have a good week","이번 주도 잘 지내기"],["🤗","help our friends","친구 돕기"]];
 var STOPS=["🎟️ 매표소","🎡 Dear God","🎢 Thank you","🎠 Help us","🎪 Amen"];
-var KEY="hs-prayer-v1",PK="hs-prayer-pin-v1",CK="hs-prayer-coins-v1",ENDPOINT="https://script.google.com/macros/s/AKfycby0UTN3_YgyXi7S8GU6CUkfBoNVtpSlx7HJMCk62aHdJhPrkzlS6kF2dVvq5dNfFPt3/exec",PER=10,CAP=3,MPER=50,MCAP=2,MEND="2026-12-20",lbOpen=false,lbTab=0,remote=null;
+var KEY="hs-prayer-v1",PK="hs-prayer-pin-v1",CK="hs-prayer-coins-v1",ENDPOINT="https://script.google.com/macros/s/AKfycby0UTN3_YgyXi7S8GU6CUkfBoNVtpSlx7HJMCk62aHdJhPrkzlS6kF2dVvq5dNfFPt3/exec",PER=10,CAP=3,MPER=50,MCAP=2,MEND="2026-12-20",lbOpen=false,rload=!!ENDPOINT,lbTab=0,remote=null;
 var F,step=0,saved=false,db=null,isEd=false,dbRecs=[],sub=null,tOpen=false,tOk=false,flt=-1,dl=null,tok=0,delId="";
 function $(i){return document.getElementById(i)}
 function el(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n}
@@ -219,7 +219,7 @@ function award(name,lv,type){type=type||"prayer";var k=nk(name),t=dayKey(),a=clo
 function tally(a,wk){var m={};a.forEach(function(r){if(wk&&r.week!==wk)return;var o=m[r.k]||(m[r.k]={name:r.name,lv:r.lv,c:0});o.c+=(r.c||PER);o.name=r.name;o.lv=r.lv});return Object.keys(m).map(function(k){return m[k]}).sort(function(x,y){return y.c-x.c})}
 function coinsOf(name,wk){var k=nk(name),c=0;cload().forEach(function(r){if(r.k===k&&(!wk||r.week===wk))c+=(r.c||PER)});return c}
 function sendRemote(rec){if(!ENDPOINT)return;try{fetch(ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(rec)}).catch(function(){})}catch(e){}}
-function loadRemote(cb){if(!ENDPOINT){cb(null);return}try{fetch(ENDPOINT+"?week="+weekKey()).then(function(r){return r.json()}).then(function(j){cb(j)},function(){cb(null)})}catch(e){cb(null)}}
+function loadRemote(cb){if(!ENDPOINT){cb(null);return}try{fetch(ENDPOINT+"?week="+weekKey()).then(function(r){return r.json()}).then(function(j){try{if(j&&j.weekly)localStorage.setItem("hs-prayer-board-v1",JSON.stringify({week:weekKey(),data:j}))}catch(e){}cb(j)},function(){cb(null)})}catch(e){cb(null)}}
 function drawLb(){
  var p=$("lb");p.textContent="";if(!lbOpen){p.hidden=true;return}p.hidden=false;
  var c=el("div","card");c.appendChild(el("div","ride","🏆 코인 랭킹"));
@@ -233,8 +233,9 @@ function drawLb(){
  var cl=el("button","alt","닫기");cl.style.marginTop="10px";cl.onclick=function(){lbOpen=false;drawLb()};c.appendChild(cl);p.appendChild(c)}
 function drawPodium(){
  var p=$("podium");if(!p)return;p.textContent="";
- var rows=(remote?remote.weekly:tally(cload(),weekKey()))||[];
  p.appendChild(el("div","pt","🏆 이번 주 코인 랭킹 TOP 3 🪙"));
+ if(!remote&&rload){p.appendChild(el("div","pf","🪙 랭킹을 불러오는 중이에요…"));return}
+ var rows=(remote?remote.weekly:tally(cload(),weekKey()))||[];
  var g=el("div","ps");
  [[1,"🥈","p2"],[0,"🥇","p1"],[2,"🥉","p3"]].forEach(function(o){var r=rows[o[0]],c=el("div","pc "+o[2]);c.appendChild(el("div","pm",o[1]));
   c.appendChild(el("div","pn",r?r.name:"도전!"));c.appendChild(el("div","pk",r?"🪙 "+r.c:"자리가 비었어요"));g.appendChild(c)});
@@ -342,7 +343,10 @@ function drawT(){
 $("lbbtn").onclick=openLb;
 $("tbtn").onclick=function(){tOpen=!tOpen;drawT();if(tOpen)$("tp").scrollIntoView({behavior:"smooth"})};
 
-reset();view();drawPodium();loadRemote(function(j){if(j&&j.weekly){remote=j;drawPodium()}});
+reset();view();
+try{var bc=JSON.parse(localStorage.getItem("hs-prayer-board-v1"));if(bc&&bc.week===weekKey()&&bc.data&&bc.data.weekly)remote=bc.data}catch(e){}
+drawPodium();setTimeout(function(){if(rload){rload=false;drawPodium()}},8000);
+loadRemote(function(j){rload=false;if(j&&j.weekly)remote=j;drawPodium()});
 $("podium").onclick=openLb;$("podium").onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();openLb()}};
 try{if(window.claude&&claude.use){
  claude.use("db").then(function(d){db=d;if(tOpen)drawT()}).catch(function(){});
