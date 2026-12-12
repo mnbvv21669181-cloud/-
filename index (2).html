@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Happy School Prayer Park</title>
+<meta name="claude:search" content="해피스쿨 영어예배 학생대표기도를 매주 미리 연습하는 웹앱입니다. 놀이동산 콘셉트로 이름과 조(믿음조, 소망조, 사랑조, 축복조, 감사조)를 고르고 Dear God, Thank you for, Help us, Amen 순서로 기도문을 완성합니다. 그림 단어장에서 단어를 고르고 모든 문장을 영어 음성으로 듣습니다. 카톡이나 문자로 선생님께 보내고 선생님은 기록을 모아 봅니다.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
+<style>
+:root{--s1:#8fd3ff;--sk1:#4fc3ff;--sk2:#e1f6ff;--s2:#ffe9f3;--card:#fffdf7;--ink:#2b2350;--muted:#6b6590;--pink:#ff5d8f;--yel:#ffb703;--blue:#3a86ff;--teal:#16a394;--line:#ffc2d8;--ok:#15803d;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--s1:#17154a;--sk1:#1a1850;--sk2:#5a2f96;--s2:#3b1f6b;--card:#251f55;--ink:#fff8e8;--muted:#c4bde8;--pink:#ff7aa6;--yel:#ffc933;--blue:#6aa5ff;--teal:#3fd8c6;--line:#4b3f8f;--ok:#4ade80;color-scheme:dark}}
+:root[data-theme="dark"]{--s1:#17154a;--sk1:#1a1850;--sk2:#5a2f96;--s2:#3b1f6b;--card:#251f55;--ink:#fff8e8;--muted:#c4bde8;--pink:#ff7aa6;--yel:#ffc933;--blue:#6aa5ff;--teal:#3fd8c6;--line:#4b3f8f;--ok:#4ade80;color-scheme:dark}
+*{box-sizing:border-box}
+html{height:100%}
+body{margin:0;min-height:100%;background:linear-gradient(180deg,var(--s1),var(--s2));background-attachment:fixed;color:var(--ink);font:19px/1.55 "Jua","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}
+.top{text-align:center;padding:18px 12px 6px}
+.top .fw{font-size:54px;line-height:1;animation:sp 12s linear infinite;display:inline-block}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.top .fw{animation:none}}
+h1{margin:4px 0 0;font-size:clamp(26px,7vw,40px);line-height:1.15;color:var(--pink);text-shadow:2px 2px 0 var(--card)}
+.top p{margin:2px 0 8px;color:var(--muted)}
+.track{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:8px 0}
+.track span{background:var(--card);border:3px solid var(--line);border-radius:999px;padding:2px 10px;font-size:15px;color:var(--muted)}
+.track span.cur{border-color:var(--pink);color:var(--ink);transform:scale(1.1)}
+.track span.done{background:var(--teal);border-color:var(--teal);color:#fff}
+main{max-width:720px;margin:0 auto;padding:6px 12px 24px}
+.card{background:var(--card);border:4px dashed var(--line);border-radius:22px;padding:18px;margin:0 0 14px;box-shadow:0 6px 0 rgba(0,0,0,.12)}
+.ride{font-size:21px;color:var(--pink);margin:0 0 4px}
+.big{font-size:clamp(26px,7vw,38px);line-height:1.3;margin:6px 0}
+.ko{color:var(--muted);font-size:16px}
+label{display:block;font-size:17px;margin:12px 0 4px}
+input{width:100%;font:inherit;color:var(--ink);background:var(--card);border:3px solid var(--line);border-radius:14px;padding:10px 14px}
+input:focus{outline:4px solid var(--yel);border-color:var(--yel)}
+button{font:inherit;border:0;border-radius:18px;padding:12px 20px;min-height:52px;background:var(--pink);color:#fff;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.2)}
+button:active{transform:translateY(3px);box-shadow:none}
+button.b{background:var(--blue)}button.t{background:var(--teal)}
+button.alt{background:var(--card);color:var(--ink);border:3px solid var(--line)}
+button:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row.c{justify-content:center}
+.lv button{flex:1 1 40%;background:var(--card);color:var(--ink);border:3px solid var(--line)}
+.lv button.on{background:var(--yel);color:#2b2350;border-color:var(--yel)}
+.strip{font-size:clamp(22px,6vw,30px);line-height:1.7}
+.fill{display:inline-block;min-width:3em;border-bottom:4px dashed var(--yel);color:var(--blue);padding:0 6px;margin:0 3px}
+.chipx{display:inline-block;background:var(--blue);color:#fff;border-radius:999px;padding:2px 14px;margin:3px;font-size:19px;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:10px}
+.w{display:flex;flex-direction:column;align-items:center;gap:0;padding:10px 6px;background:var(--card);color:var(--ink);border:4px solid var(--line);border-radius:20px;min-height:104px;box-shadow:0 4px 0 rgba(0,0,0,.12)}
+.w b{font-size:34px;line-height:1.1;font-weight:400}.w span{font-size:18px}.w small{font-size:13px;color:var(--muted)}
+.w.on{border-color:var(--teal);background:var(--teal);color:#fff}.w.on small{color:#fff}
+.k .w{min-height:136px}.k .w b{font-size:50px}.k .w span{font-size:22px}
+.ticket{background:var(--card);border:4px solid var(--yel);border-radius:22px;padding:16px;position:relative}
+.ticket::before,.ticket::after{content:"";position:absolute;top:50%;width:26px;height:26px;border-radius:50%;background:var(--s2);border:4px solid var(--yel);transform:translateY(-50%)}
+.ticket::before{left:-15px}.ticket::after{right:-15px}
+.ln{display:flex;gap:8px;align-items:center;margin:6px 0;font-size:clamp(21px,5.5vw,28px)}
+.ln button{flex:none;min-height:44px;padding:6px 12px}
+.msg{color:var(--ok);font-weight:700;margin:8px 0}
+.hint{color:var(--muted);font-size:15px}
+.rec{border-top:3px dashed var(--line);padding:10px 0;font-size:17px}
+.rec pre{margin:4px 0;font:inherit;white-space:pre-wrap}
+footer{text-align:center;padding:6px 12px 30px}
+footer button{min-height:40px;padding:6px 14px;font-size:15px}
+
+.scene{display:block;width:100%;max-width:760px;height:auto;margin:0 auto 4px;filter:drop-shadow(0 6px 0 rgba(0,0,0,.12))}
+.wheel{animation:sp 40s linear infinite}.gond{animation:spr 40s linear infinite}
+@keyframes spr{to{transform:rotate(-360deg)}}
+.bal{animation:fl 4s ease-in-out infinite alternate}.bal.b2{animation-delay:-2s}
+@keyframes fl{to{transform:translateY(-9px)}}
+.cart{offset-path:path("M345 262 C375 110 425 100 455 190 S 510 260 548 170 S 600 70 640 150 S 690 190 712 130");offset-rotate:auto;animation:ride 10s linear infinite}
+@keyframes ride{from{offset-distance:0%}to{offset-distance:100%}}
+@supports not (offset-path:path("M0 0")){.cart{display:none}}
+@media (prefers-reduced-motion:reduce){.wheel,.gond,.bal,.cart{animation:none}}
+.coinpop{min-height:34px;font-size:22px;font-weight:700;color:#b45309;margin:8px 0;text-align:center}
+.coinpop.on{animation:pop .7s}
+@keyframes pop{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.25)}100%{transform:scale(1);opacity:1}}
+:root[data-theme="dark"] .coinpop,:root[data-theme="dark"] .rank .cn{color:var(--yel)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .coinpop,:root:not([data-theme="light"]) .rank .cn{color:var(--yel)}}
+.rank{display:flex;gap:8px;align-items:center;border-top:3px dashed var(--line);padding:8px 6px;font-size:20px}
+.rank .pos{width:2em;text-align:center}.rank .nm{flex:1}.rank .cn{font-weight:700;color:#b45309}
+.rank.me{background:rgba(255,183,3,.22);border-radius:12px}
+
+.podium{max-width:720px;margin:12px auto 6px;background:linear-gradient(135deg,#ffe36e,#ffb703);border:4px solid #fff;border-radius:26px;padding:12px 10px 14px;box-shadow:0 7px 0 rgba(0,0,0,.2),0 0 0 5px var(--pink);cursor:pointer;color:#2b2350;text-align:center}
+.podium .pt{font-size:clamp(22px,6vw,30px);line-height:1.2;animation:glow 2.4s ease-in-out infinite alternate}
+@keyframes glow{to{transform:scale(1.04)}}
+.podium .ps{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:8px;align-items:end;margin-top:8px}
+.podium .pc{background:rgba(255,255,255,.75);border-radius:18px;padding:8px 4px}
+.podium .pc.p1{padding:14px 4px;box-shadow:0 0 0 4px #fff,0 0 18px 4px rgba(255,255,255,.9)}
+.podium .pm{font-size:34px;line-height:1.1}.podium .p1 .pm{font-size:48px}
+.podium .pn{font-size:clamp(17px,4.6vw,24px);font-weight:700;word-break:keep-all;overflow-wrap:anywhere}.podium .p1 .pn{font-size:clamp(20px,5.4vw,28px)}
+.podium .pk{font-size:clamp(16px,4.2vw,21px);color:#9a3412;font-weight:700}
+.podium .pf{font-size:14px;margin-top:8px;color:#5b3a00}
+@media (prefers-reduced-motion:reduce){.podium .pt{animation:none}}
+
+.mbar{height:18px;background:var(--line);border-radius:999px;overflow:hidden;margin:8px 0}.mbar i{display:block;height:100%;background:linear-gradient(90deg,#ffb703,#ff5d8f);border-radius:999px;transition:width .3s}
+.mem{font-size:96px;line-height:1.1;text-align:center}.mline{font-size:clamp(28px,7.5vw,42px);text-align:center;line-height:1.3;margin:6px 0}
+.card .ko{text-align:center}
+</style>
+</head>
+<body>
+<header class="top"><svg class="scene" viewBox="0 0 720 300" role="img" aria-label="놀이동산 그림: 큰 대관람차, 롤러코스터, 회전목마, 풍선">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sk1)"/><stop offset="1" style="stop-color:var(--sk2)"/></linearGradient></defs>
+<rect width="720" height="300" rx="28" fill="url(#sky)"/>
+<circle cx="650" cy="48" r="44" fill="#ffd23f" opacity=".35"/><circle cx="650" cy="48" r="30" fill="#ffd23f"/>
+<g fill="#fff" opacity=".92"><ellipse cx="330" cy="46" rx="42" ry="15"/><ellipse cx="356" cy="36" rx="28" ry="14"/><ellipse cx="90" cy="34" rx="36" ry="13"/><ellipse cx="112" cy="26" rx="22" ry="11"/><ellipse cx="520" cy="28" rx="30" ry="11"/></g>
+<path d="M0 252 Q120 188 262 240 T520 232 T720 222 V300 H0Z" fill="#8be48a"/>
+<rect y="262" width="720" height="38" fill="#5cc46a"/>
+<g stroke="#c2255c" stroke-width="5" opacity=".55"><path d="M392 118V262M470 212V262M552 150V262M632 128V262"/></g>
+<path d="M345 262 C375 110 425 100 455 190 S 510 260 548 170 S 600 70 640 150 S 690 190 712 130" fill="none" stroke="#c2255c" stroke-width="12" stroke-linecap="round"/>
+<path d="M345 262 C375 110 425 100 455 190 S 510 260 548 170 S 600 70 640 150 S 690 190 712 130" fill="none" stroke="#ff5d8f" stroke-width="6" stroke-linecap="round"/>
+<path d="M345 262 C375 110 425 100 455 190 S 510 260 548 170 S 600 70 640 150 S 690 190 712 130" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"/>
+<g class="cart"><rect x="-16" y="-14" width="32" height="13" rx="5" fill="#ffb703"/><rect x="-12" y="-22" width="10" height="9" rx="4" fill="#3a86ff"/><rect x="2" y="-22" width="10" height="9" rx="4" fill="#16a394"/><circle cx="-8" cy="2" r="4.5" fill="#2b2350"/><circle cx="8" cy="2" r="4.5" fill="#2b2350"/></g>
+<path d="M150 140L98 266M150 140L202 266" stroke="#ff5d8f" stroke-width="9" stroke-linecap="round"/>
+<g transform="translate(150 140)"><g class="wheel">
+<circle r="88" fill="none" stroke="#ffb703" stroke-width="7"/><circle r="58" fill="none" stroke="#3a86ff" stroke-width="4"/>
+<g stroke="#ffb703" stroke-width="4"><path d="M0 0L88 0M0 0L62.2 62.2M0 0L0 88M0 0L-62.2 62.2M0 0L-88 0M0 0L-62.2 -62.2M0 0L0 -88M0 0L62.2 -62.2"/></g>
+<g transform="translate(88 0)"><g class="gond"><path d="M0 0V7" stroke="#2b2350" stroke-width="2"/><rect x="-11" y="7" width="22" height="16" rx="5" fill="#ff5d8f"/></g></g>
+<g transform="translate(62.2 62.2)"><g class="gond"><path d="M0 0V7" stroke="#2b2350" stroke-width="2"/><rect x="-11" y="7" width="22" height="16" rx="5" fill="#3a86ff"/></g></g>
+<g transform="translate(0 88)"><g class="gond"><path d="M0 0V7" stroke="#2b2350" stroke-width="2"/><rect x="-11" y="7" width="22" height="16" rx="5" fill="#16a394"/></g></g>
+<g transform="translate(-62.2 62.2)"><g class="gond"><path d="M0 0V7" stroke="#2b2350" stroke-width="2"/><rect x="-11" y="7" width="22" height="16" rx="5" fill="#ffb703"/></g></g>
+<g transform="translate(-88 0)"><g class="gond"><path d="M0 0V7" stroke="#2b2350" stroke-width="2"/><rect x="-11" y="7" width="22" height="16" rx="5" fill="#ff5d8f"/></g></g>
+<g transform="translate(-62.2 -62.2)"><g class="gond"><path d="M0 0V7" stroke="#2b2350" stroke-width="2"/><rect x="-11" y="7" width="22" height="16" rx="5" fill="#3a86ff"/></g></g>
+<g transform="translate(0 -88)"><g class="gond"><path d="M0 0V7" stroke="#2b2350" stroke-width="2"/><rect x="-11" y="7" width="22" height="16" rx="5" fill="#16a394"/></g></g>
+<g transform="translate(62.2 -62.2)"><g class="gond"><path d="M0 0V7" stroke="#2b2350" stroke-width="2"/><rect x="-11" y="7" width="22" height="16" rx="5" fill="#ffb703"/></g></g>
+</g><circle r="9" fill="#ff5d8f"/></g>
+<rect x="244" y="250" width="86" height="12" rx="4" fill="#3a86ff"/>
+<g stroke="#ffb703" stroke-width="4"><path d="M256 196V250M287 196V250M318 196V250"/></g>
+<path d="M240 196L287 150L334 196Z" fill="#ff5d8f"/><path d="M263 173L287 150L311 173Z" fill="#fff" opacity=".55"/><path d="M287 150V134" stroke="#2b2350" stroke-width="3"/><path d="M287 134L303 140L287 146Z" fill="#ffb703"/>
+<g class="bal"><ellipse cx="40" cy="92" rx="15" ry="19" fill="#ff5d8f"/><path d="M40 111Q34 140 42 164" stroke="#fff" fill="none" stroke-width="2"/></g>
+<g class="bal b2"><ellipse cx="70" cy="64" rx="14" ry="18" fill="#ffb703"/><path d="M70 82Q78 110 68 138" stroke="#fff" fill="none" stroke-width="2"/></g>
+<g class="bal"><ellipse cx="580" cy="44" rx="13" ry="17" fill="#3a86ff"/><path d="M580 61Q574 80 582 98" stroke="#fff" fill="none" stroke-width="2"/></g>
+<g fill="#ffb703"><circle cx="205" cy="30" r="4"/><circle cx="430" cy="24" r="4" fill="#ff5d8f"/><circle cx="480" cy="70" r="4" fill="#fff"/><circle cx="240" cy="90" r="3" fill="#fff"/></g>
+<rect x="236" y="268" width="248" height="28" rx="14" fill="#fff" stroke="#ff5d8f" stroke-width="3"/><text x="360" y="288" text-anchor="middle" font-size="18" fill="#ff5d8f" style="font-family:inherit">🎟️ HAPPY SCHOOL PARK</text>
+</svg><h1>Happy School Prayer Park</h1><p>해피스쿨 영어예배 · 학생대표기도 연습 놀이동산</p><div id="podium" class="podium" role="button" tabindex="0" aria-label="코인 랭킹 자세히 보기"></div><div class="track" id="track"></div></header>
+<main id="app"></main>
+<section id="tp" style="max-width:720px;margin:0 auto;padding:0 12px" hidden></section>
+<section id="lb" style="max-width:720px;margin:0 auto;padding:0 12px" hidden></section>
+<footer><button class="alt" id="lbbtn">🏆 코인 랭킹</button> <button class="alt" id="tbtn" hidden>🔒 선생님 기록</button></footer>
+
+<script>
+(function(){
+var LV=["믿음조","소망조","사랑조","축복조","감사조"];
+var W1=[["✝️","Jesus","예수님"],["❤️","God’s love","하나님의 사랑"],["📖","the Bible","성경 말씀"],["⛪","this worship","오늘 예배"],["🏫","Happy School","해피스쿨"],["👨‍👩‍👧","my family","우리 가족"],["🧒","my friends","내 친구들"],["👩‍🏫","my teachers","선생님들"],["🍚","good food","맛있는 음식"],["🏠","my home","우리 집"],["🌏","God’s world","하나님이 만드신 세상"],["😊","good health","건강"],["🕊️","the Holy Spirit","성령님"],["🎁","a new week","새로운 한 주"],["🌈","a happy day","행복한 하루"],["🙏","answered prayers","응답해 주신 기도"]];
+var W2=[["❤️","love each other","서로 사랑하기"],["🤝","be kind","친절하기"],["🍪","share with friends","친구와 나누기"],["😄","be happy","행복하기"],["📖","read the Bible","성경 읽기"],["👂","listen to God’s word","말씀 잘 듣기"],["🙏","pray every day","매일 기도하기"],["✝️","be like Jesus","예수님처럼 되기"],["💪","stay healthy","건강하기"],["🦁","be brave","용기 내기"],["🕊️","make peace","평화 만들기"],["🙌","say thank you","고맙다고 말하기"],["👨‍👩‍👧","obey our parents","부모님 말씀 따르기"],["🗣️","tell others about Jesus","예수님을 전하기"],["🌟","have a good week","이번 주도 잘 지내기"],["🤗","help our friends","친구 돕기"]];
+var STOPS=["🎟️ 매표소","🎡 Dear God","🎢 Thank you","🎠 Help us","🎪 Amen"];
+var KEY="hs-prayer-v1",PK="hs-prayer-pin-v1",CK="hs-prayer-coins-v1",ENDPOINT="https://script.google.com/macros/s/AKfycby0UTN3_YgyXi7S8GU6CUkfBoNVtpSlx7HJMCk62aHdJhPrkzlS6kF2dVvq5dNfFPt3/exec",PER=10,CAP=3,MPER=50,MCAP=2,MEND="2026-12-20",lbOpen=false,lbTab=0,remote=null;
+var F,step=0,saved=false,db=null,isEd=false,dbRecs=[],sub=null,tOpen=false,tOk=false,flt=-1,dl=null,tok=0,delId="";
+function $(i){return document.getElementById(i)}
+function el(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n}
+function reset(){F={name:"",lv:-1,t:[],h:[],q:["",""]};saved=false}
+function loc(){try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}}
+function locSave(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}
+function pickVoice(){try{var v=speechSynthesis.getVoices().filter(function(x){return /^en[-_]US/i.test(x.lang)});var pref=/(samantha|ava|allison|zira|aria|jenny|google us english|female)/i;return v.filter(function(x){return pref.test(x.name)})[0]||v[0]||null}catch(e){return null}}
+function say(t,cb,r){var my=++tok;if(!("speechSynthesis" in window)){if(cb)cb();return}
+ try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=r||.8;u.pitch=1.5;var vv=pickVoice();if(vv)u.voice=vv;var f=function(){if(my===tok&&cb)cb()};u.onend=f;u.onerror=f;speechSynthesis.speak(u)}catch(e){if(cb)cb()}}
+function shareText(L){return["[해피스쿨 기도]","이름: "+F.name.trim(),"조: "+LV[F.lv],"날짜: "+new Date().toLocaleDateString("ko-KR")].concat(L).join("\n")}
+function hash(x){var h=5381;for(var i=0;i<x.length;i++)h=((h<<5)+h+x.charCodeAt(i))|0;return(h>>>0).toString(36)}
+function importTxt(t){var ps=t.split("[해피스쿨 기도]").slice(1),a=loc(),have={},n=0;a.forEach(function(r){have[r.id]=1});
+ ps.forEach(function(p,i){var m=/이름:\s*([^\n]+)/.exec(p),g=/조:\s*([^\n]+)/.exec(p),d=/날짜:\s*([^\n]+)/.exec(p),k=p.indexOf("Dear God");if(!m||k<0)return;var tx=p.slice(k).trim(),id="i"+hash(m[1]+(g?g[1]:"")+(d?d[1]:"")+tx);if(have[id])return;have[id]=1;a.unshift({id:id,name:m[1].trim(),lv:g?g[1].trim():"",dt:d?d[1].trim():"",ts:Date.now()-i,text:tx});n++});if(n)locSave(a);return n}
+function join(a){return a.join(" and ")}
+function lines(t,h){return["Dear God,","Thank you for "+(t.length?join(t):"___")+".","Help us "+(h.length?join(h):"___")+".","We pray in the name of Jesus. Amen."]}
+function playAll(L,i){i=i||0;if(i>=L.length)return;say(L[i],function(){setTimeout(function(){playAll(L,i+1)},350)},.8)}
+function head(){var t=$("track");t.textContent="";var S2=step===10?["🎟️ 매표소","⭐ 주기도문 미션"]:STOPS,cs=step===10?1:step;S2.forEach(function(s,i){t.appendChild(el("span",i===cs?"cur":i<cs?"done":"",(i<cs?"✓ ":"")+s))})}
+function nav(back,next,nl,dis){var r=el("div","row c");r.style.marginTop="14px";if(back!=null){var b=el("button","alt","◀ 이전");b.onclick=function(){step=back;view()};r.appendChild(b)}
+ if(next!=null){var n=el("button","b",nl||"다음 ▶");n.disabled=!!dis;n.onclick=function(){step=next;view()};r.appendChild(n)}return r}
+
+function view(){
+ var a=$("app");a.textContent="";head();a.className="k";stopMic();stopPlay();tok++;try{speechSynthesis.cancel()}catch(e){}
+ if(step===0){
+  var c=el("div","card");c.appendChild(el("div","ride","🎟️ 매표소"));c.appendChild(el("div","big","어서 와요! 이름과 조를 골라요"));c.appendChild(el("div","ko","매주 해피스쿨 영어예배 기도를 미리 연습해요."));if(missionOn())c.appendChild(el("div","msg","⭐ "+MEND.slice(5).replace("-","/")+"까지 주기도문 미션! 끝까지 따라 하면 🪙 "+MPER+"코인"));
+  var l=el("label",null,"내 이름");l.htmlFor="nm";c.appendChild(l);var i=el("input");i.id="nm";i.value=F.name;i.maxLength=20;i.autocomplete="off";i.placeholder="예: 홍길동";var cn=el("div","msg"),cu=function(){var n=F.name.trim();cn.textContent=n?("🪙 "+n+"님의 코인: 이번 주 "+coinsOf(n,weekKey())+" · 전체 "+coinsOf(n)):""};i.oninput=function(){F.name=this.value;go.disabled=ms.disabled=!(F.name.trim()&&F.lv>=0);cu()};c.appendChild(i);c.appendChild(cn);cu();
+  c.appendChild(el("label",null,"나는 어느 조예요?"));var lv=el("div","row lv");
+  LV.forEach(function(n,k){var b=el("button",F.lv===k?"on":"",n);b.onclick=function(){F.lv=k;Array.prototype.forEach.call(lv.children,function(x,j){x.className=j===k?"on":""});go.disabled=ms.disabled=!(F.name.trim()&&F.lv>=0)};lv.appendChild(b)});c.appendChild(lv);
+  var go=el("button",null,"🎡 기도미션 🪙"+PER+" 입장하기");go.style.cssText="margin-top:16px;display:block;width:100%";go.disabled=!(F.name.trim()&&F.lv>=0);go.onclick=function(){step=1;view()};c.appendChild(go);var ms=el("button","t","⭐ 주기도문 미션 🪙"+MPER+" 입장하기");ms.style.cssText="margin:12px 0 0;display:block;width:100%";ms.disabled=go.disabled;ms.onclick=function(){missionStart()};if(missionOn())c.appendChild(ms);a.appendChild(c)}
+ else if(step===1){
+  var c=el("div","card");c.appendChild(el("div","ride","🎡 첫 번째 놀이기구"));c.appendChild(el("div","big","Dear God,"));c.appendChild(el("div","ko","하나님께 인사해요. 소리를 듣고 따라 말해요!"));
+  var r=el("div","row c");r.style.margin="12px 0";var p=el("button","t","🔊 듣기");p.onclick=function(){say("Dear God.")};r.appendChild(p);var ex=el("button","alt","💡 예시 기도 듣기");ex.onclick=function(){playAll(["Dear God,","Thank you for this worship.","Help us love each other.","We pray in the name of Jesus. Amen."])};r.appendChild(ex);c.appendChild(r);
+  c.appendChild(el("div","hint","안녕하세요, "+F.name+"! 천천히 따라 해 보세요."));c.appendChild(nav(0,2));a.appendChild(c)}
+ else if(step===10){missionView()}
+ else if(step===2)wordStep("🎢 두 번째 놀이기구","Thank you for","감사한 것을 단어장에서 찾아 골라요.",W1,"t",0,2,3);
+ else if(step===3)wordStep("🎠 세 번째 놀이기구","Help us","우리가 하고 싶은 것을 단어장에서 골라요.",W2,"h",1,2,4);
+ else{
+  var L=lines(F.t,F.h),c=el("div","card");c.appendChild(el("div","ride","🎪 마지막 놀이기구"));
+  var tk=el("div","ticket");tk.appendChild(el("div","ko","🎫 "+LV[F.lv]+" · "+F.name+"의 기도"));
+  L.forEach(function(s){var d=el("div","ln");d.appendChild(el("span",null,s));var b=el("button","alt","🔊");b.setAttribute("aria-label","듣기");b.onclick=function(){say(s)};d.appendChild(b);tk.appendChild(d)});c.appendChild(tk);
+  var r=el("div","row c");r.style.marginTop="14px";var pa=el("button","t","▶ 전체 듣기");pa.onclick=function(){playAll(L)};r.appendChild(pa);
+  var sv=el("button",null,saved?"저장했어요 ✓":"✅ 기도 저장하기");sv.disabled=saved;sv.onclick=function(){sv.disabled=true;saveRec(L,m)};r.appendChild(sv);var sd=el("button","b","📨 선생님께 보내기");sd.onclick=function(){if(!saved)sv.onclick();var tx=shareText(L);function cp(){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(tx).then(function(){m2.textContent="복사했어요! 카카오톡이나 문자에 붙여 넣어 선생님께 보내요."},function(){m2.textContent="아래 보낼 글을 길게 눌러 복사해서 보내요."})}else m2.textContent="아래 보낼 글을 길게 눌러 복사해서 보내요."}if(navigator.share){navigator.share({title:"해피스쿨 기도",text:tx}).then(function(){m2.textContent="보냈어요 ✓"},cp)}else cp()};r.appendChild(sd);c.appendChild(r);
+  var m=el("div","msg");c.appendChild(m);var m2=el("div","msg");c.appendChild(m2);var cmx=el("div","coinpop");cmx.id="coinmsg";c.appendChild(cmx);var dt=el("details");dt.appendChild(el("summary","hint","보낼 글 보기"));dt.appendChild(el("pre","rec",shareText(L)));c.appendChild(dt);
+  var r2=el("div","row c");var bk=el("button","alt","◀ 고치기");bk.onclick=function(){step=3;view()};var nw=el("button","alt","🎡 처음으로");nw.onclick=function(){reset();step=0;view()};var lb2=el("button","alt","🏆 랭킹 보기");lb2.onclick=openLb;r2.appendChild(bk);r2.appendChild(nw);r2.appendChild(lb2);c.appendChild(r2);a.appendChild(c)}
+}
+function wordStep(ride,lead,ko,bank,key,qi,back,next){
+ var a=$("app"),k=false,max=2,c=el("div","card");
+ c.appendChild(el("div","ride",ride));var st=el("div","strip");c.appendChild(st);c.appendChild(el("div","ko",ko+(k?"":" (최대 2개)")));
+ var sr=null;
+ function strip(){st.textContent="";st.appendChild(document.createTextNode(lead+" "));
+  if(!F[key].length)st.appendChild(el("span","fill","＿＿＿"));F[key].forEach(function(w,i){var x=el("span","chipx",w+" ✕");x.title="지우기";x.onclick=function(){F[key].splice(i,1);strip();grid()};st.appendChild(x)});st.appendChild(document.createTextNode("."))}
+ var gr=el("div","grid");
+ function grid(){gr.textContent="";var q=(sr?sr.value:"").trim().toLowerCase();
+  bank.forEach(function(w){if(q&&w[1].toLowerCase().indexOf(q)<0&&w[2].indexOf(q)<0)return;var on=F[key].indexOf(w[1])>=0;
+   var b=el("button","w"+(on?" on":""));b.appendChild(el("b",null,w[0]));b.appendChild(el("span",null,w[1]));b.appendChild(el("small",null,w[2]));
+   b.onclick=function(){var i=F[key].indexOf(w[1]);if(i>=0)F[key].splice(i,1);else{if(F[key].length>=max){if(k)F[key]=[];else{hint.textContent="2개까지 고를 수 있어요. 하나를 지우고 다시 골라요.";return}}F[key].push(w[1])}hint.textContent="";say(w[1]);strip();grid();upd()};gr.appendChild(b)});
+  if(!gr.children.length)gr.appendChild(el("div","hint","찾는 단어가 없어요. 아래에 직접 써도 돼요."))}
+ var hint=el("div","hint");
+ if(!k){var l=el("label",null,"🔍 단어장에서 찾기");l.htmlFor="sr";c.appendChild(l);sr=el("input");sr.id="sr";sr.placeholder="영어 또는 우리말 (예: family, 가족)";sr.autocomplete="off";sr.oninput=grid;c.appendChild(sr)}
+ c.appendChild(gr);c.appendChild(hint);
+ if(!k){var l2=el("label",null,"✏️ 내가 직접 쓰기 (영어)");l2.htmlFor="own";c.appendChild(l2);var rw=el("div","row"),o=el("input");o.id="own";o.style.flex="1";o.maxLength=40;o.autocomplete="off";o.placeholder=key==="t"?"예: my church":"예: tell others about Jesus";rw.appendChild(o);
+  var ad=el("button","alt","넣기");ad.onclick=function(){var v=o.value.trim();if(!v)return;if(F[key].length>=max){hint.textContent="2개까지 고를 수 있어요.";return}F[key].push(v);o.value="";say(v);strip();grid();upd()};rw.appendChild(ad);c.appendChild(rw)}
+ var r=el("div","row c");r.style.marginTop="12px";var hr=el("button","t","🔊 문장 듣기");hr.onclick=function(){say(lead+" "+join(F[key])+".")};r.appendChild(hr);c.appendChild(r);
+ var nv=nav(back,next,"다음 ▶",!F[key].length);c.appendChild(nv);
+ function upd(){nv.lastChild.disabled=!F[key].length}
+ a.appendChild(c);strip();grid()}
+
+/* 코인 */
+function nk(n){return String(n||"").trim().toLowerCase().replace(/\s+/g,"")}
+function dayKey(d){d=d||new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+function weekKey(){var d=new Date(),x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-((x.getDay()+6)%7));return dayKey(x)}
+function cload(){try{return JSON.parse(localStorage.getItem(CK))||[]}catch(e){return[]}}
+function csave(a){try{localStorage.setItem(CK,JSON.stringify(a))}catch(e){}}
+function award(name,lv,type){type=type||"prayer";var k=nk(name),t=dayKey(),a=cload(),cap=type==="mission"?MCAP:CAP,amt=type==="mission"?MPER:PER;if(a.filter(function(r){return r.k===k&&r.day===t&&(r.type||"prayer")===type}).length>=cap)return 0;a.push({k:k,name:name.trim(),lv:LV[lv],day:t,week:weekKey(),ts:Date.now(),type:type,c:amt});csave(a);return amt}
+function tally(a,wk){var m={};a.forEach(function(r){if(wk&&r.week!==wk)return;var o=m[r.k]||(m[r.k]={name:r.name,lv:r.lv,c:0});o.c+=(r.c||PER);o.name=r.name;o.lv=r.lv});return Object.keys(m).map(function(k){return m[k]}).sort(function(x,y){return y.c-x.c})}
+function coinsOf(name,wk){var k=nk(name),c=0;cload().forEach(function(r){if(r.k===k&&(!wk||r.week===wk))c+=(r.c||PER)});return c}
+function sendRemote(rec){if(!ENDPOINT)return;try{fetch(ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(rec)}).catch(function(){})}catch(e){}}
+function loadRemote(cb){if(!ENDPOINT){cb(null);return}try{fetch(ENDPOINT+"?week="+weekKey()).then(function(r){return r.json()}).then(function(j){cb(j)},function(){cb(null)})}catch(e){cb(null)}}
+function drawLb(){
+ var p=$("lb");p.textContent="";if(!lbOpen){p.hidden=true;return}p.hidden=false;
+ var c=el("div","card");c.appendChild(el("div","ride","🏆 코인 랭킹"));
+ var tb=el("div","row");tb.style.margin="6px 0";
+ ["이번 주","전체"].forEach(function(n,k){var b=el("button",lbTab===k?"b":"alt",n);b.style.minHeight="44px";b.onclick=function(){lbTab=k;drawLb()};tb.appendChild(b)});c.appendChild(tb);
+ var src=remote?(lbTab===0?remote.weekly:remote.total):null,rows=src||tally(cload(),lbTab===0?weekKey():null);
+ c.appendChild(el("div","hint",(src?"접속한 모든 친구들의 기록이에요. ":"이 기기에서 모은 기록이에요. ")+(lbTab===0?"매주 월요일에 새로 시작해요! ":"지금까지 모은 코인이에요. ")+"두 미션의 코인이 합쳐져요. 기도미션 1번 = 🪙 "+PER+", 하루 "+CAP+"번까지!"+(missionOn()?" ⭐주기도문 미션 = 🪙 "+MPER+" (하루 "+MCAP+"번)":"")));
+ var me=nk(F&&F.name);
+ if(!rows.length)c.appendChild(el("div","ko","아직 코인이 없어요. 첫 번째 주인공이 되어 봐요!"));
+ rows.slice(0,10).forEach(function(r,i){var d=el("div","rank"+(me&&nk(r.name)===me?" me":""));d.appendChild(el("span","pos",["🥇","🥈","🥉"][i]||String(i+1)));d.appendChild(el("span","nm",r.name));d.appendChild(el("small","ko",r.lv||""));d.appendChild(el("span","cn","🪙 "+r.c));c.appendChild(d)});
+ var cl=el("button","alt","닫기");cl.style.marginTop="10px";cl.onclick=function(){lbOpen=false;drawLb()};c.appendChild(cl);p.appendChild(c)}
+function drawPodium(){
+ var p=$("podium");if(!p)return;p.textContent="";
+ var rows=(remote?remote.weekly:tally(cload(),weekKey()))||[];
+ p.appendChild(el("div","pt","🏆 이번 주 코인 랭킹 TOP 3 🪙"));
+ var g=el("div","ps");
+ [[1,"🥈","p2"],[0,"🥇","p1"],[2,"🥉","p3"]].forEach(function(o){var r=rows[o[0]],c=el("div","pc "+o[2]);c.appendChild(el("div","pm",o[1]));
+  c.appendChild(el("div","pn",r?r.name:"도전!"));c.appendChild(el("div","pk",r?"🪙 "+r.c:"자리가 비었어요"));g.appendChild(c)});
+ p.appendChild(g);
+ p.appendChild(el("div","pf",(remote?"모든 친구들의 기록":"이 기기의 기록")+" · 눌러서 전체 랭킹 보기"));
+}
+function openLb(){lbOpen=true;drawLb();$("lb").scrollIntoView({behavior:"smooth"});loadRemote(function(j){if(j&&j.weekly){remote=j;drawLb();drawPodium()}})}
+/* 주기도문 미션 */
+var MP=[["🌤️","Our Father in heaven,","하늘에 계신 우리 아버지"],["✨","Hallowed be your name.","아버지의 이름은 거룩해요"],["👑","Your kingdom come,","아버지의 나라가 오게 해 주세요"],["💛","Your will be done,","아버지의 뜻이 이루어지게 해 주세요"],["🌏","On earth as it is in heaven.","땅에서도 하늘처럼요"],["🍞","Give us this day our daily bread.","오늘 먹을 양식을 주세요"],["🤗","And forgive us our debts,","우리 잘못을 용서해 주세요"],["🤝","As we also have forgiven our debtors.","우리도 친구를 용서해요"],["🚧","And lead us not into temptation,","나쁜 길로 가지 않게 해 주세요"],["🛡️","But deliver us from evil.","나쁜 것에서 지켜 주세요"],["🏰","For yours is the kingdom,","나라는 아버지의 것이에요"],["💪","And the power,","힘도 아버지의 것이에요"],["🌟","And the glory, forever.","영광도 영원히 아버지의 것이에요"],["🙏","Amen.","아멘"]];
+var mi=0,mdone=false,mgot=0,mrec=[],mst=null,mtimer=null,mauto=null,mfail=0,mplay=null,mrecorder=null;
+function missionOn(){return dayKey()<=MEND}
+function stopMic(){if(mtimer){clearInterval(mtimer);mtimer=null}if(mauto){clearTimeout(mauto);mauto=null}try{if(mst)mst.getTracks().forEach(function(t){t.stop()})}catch(e){}mst=null}
+function stopPlay(){if(mplay){try{mplay.pause()}catch(e){}mplay=null}}
+function stopRec(){try{if(mrecorder&&mrecorder.state!=="inactive")mrecorder.stop()}catch(e){}}
+function missionStart(){mi=0;mdone=false;mrec=[];mfail=0;step=10;view()}
+function playMine(i){stopPlay();while(i<MP.length&&!(mrec[i]&&mrec[i].url))i++;if(i>=MP.length)return;var au=new Audio(mrec[i].url);mplay=au;au.onended=function(){playMine(i+1)};var pr=au.play();if(pr&&pr.catch)pr.catch(function(){})}
+function missionView(){
+ var a=$("app"),c=el("div","card"),n=MP.length;
+ if(mi>=n){
+  var cnt=mrec.filter(function(x){return x&&x.url}).length;
+  if(!mdone){mdone=true;mgot=award(F.name,F.lv,"mission");
+   var rec={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:F.name.trim(),lv:LV[F.lv],ts:Date.now(),dt:new Date().toLocaleDateString("ko-KR"),text:"⭐ 주기도문 미션 완료 · 녹음 "+cnt+"/"+n+"줄",type:"mission",week:weekKey(),day:dayKey()};
+   var a2=loc();a2.unshift(rec);locSave(a2);sendRemote(rec);drawPodium();setTimeout(function(){loadRemote(function(j){if(j&&j.weekly){remote=j;drawPodium()}})},2500)}
+  c.appendChild(el("div","ride","⭐ 주기도문 미션 완료!"));c.appendChild(el("div","mem","🎉"));
+  c.appendChild(el("div","coinpop on",mgot?("🪙 +"+mgot+" 코인!"):("오늘은 "+MCAP+"번까지 코인을 받아요. 내일 또 만나요! 🌙")));
+  c.appendChild(el("div","ko",F.name+"님, 주기도문을 끝까지 따라 했어요! 이번 주 "+coinsOf(F.name,weekKey())+"코인"));
+  var r=el("div","row c");r.style.marginTop="14px";
+  if(cnt){var my=el("button","b","🎧 내 목소리로 듣기");my.onclick=function(){playMine(0)};r.appendChild(my)}
+  var pa=el("button","t","▶ 본보기 듣기");pa.onclick=function(){stopPlay();playAll(MP.map(function(x){return x[1]}))};r.appendChild(pa);
+  var ag=el("button","alt","🔁 다시 하기");ag.onclick=function(){missionStart()};r.appendChild(ag);
+  var lbb=el("button","alt","🏆 랭킹 보기");lbb.onclick=openLb;r.appendChild(lbb);
+  var hm=el("button","alt","🎟️ 매표소로");hm.onclick=function(){step=0;view()};r.appendChild(hm);c.appendChild(r);
+  c.appendChild(el("div","hint","🎤 녹음은 이 화면에서만 들을 수 있어요. 저장되거나 전송되지 않고, 창을 닫으면 사라져요."));a.appendChild(c);return}
+ var m=MP[mi],idx=mi,has=!!(mrec[mi]&&mrec[mi].url);
+ c.appendChild(el("div","ride","⭐ 주기도문 미션 · "+(mi+1)+" / "+n));
+ var bar=el("div","mbar"),ii=el("i");ii.style.width=Math.round(mi/n*100)+"%";bar.appendChild(ii);c.appendChild(bar);
+ c.appendChild(el("div","mem",m[0]));c.appendChild(el("div","mline",m[1]));c.appendChild(el("div","ko",m[2]));
+ c.appendChild(el("div","hint","① 🔊 듣기  ② 🎤 녹음하고 크게 따라 말해요  ③ 내 목소리를 듣고 다음으로"));
+ var r2=el("div","row c");r2.style.margin="12px 0";
+ var l1=el("button","t","🔊 듣기");l1.onclick=function(){stopPlay();say(m[1],null,.7)};r2.appendChild(l1);
+ var l2=el("button","alt","🐢 천천히");l2.onclick=function(){stopPlay();say(m[1],null,.5)};r2.appendChild(l2);c.appendChild(r2);
+ var st=el("div","msg");st.style.textAlign="center";
+ var rb=el("button",null,has?"🎤 다시 녹음":"🎤 녹음하기"),pl=el("button","alt","▶ 내 목소리 듣기"),fb=el("button","alt","마이크 없이 계속하기"),nx=el("button","b",mi===n-1?"🎉 끝!":"다음 ▶");
+ pl.disabled=!has;nx.disabled=!has;fb.hidden=true;
+ function nomic(){st.textContent="마이크를 켤 수 없어요. 브라우저에서 마이크를 허용해 주세요. 계속 안 되면 아래 버튼으로 넘어가요.";fb.hidden=false}
+ rb.onclick=function(){
+  if(mst){stopRec();return}
+  try{speechSynthesis.cancel()}catch(e){}stopPlay();
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder){nomic();return}
+  navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+   mst=stream;var chunks=[],mr=new MediaRecorder(stream),loud=0,t0=Date.now(),ac=null,an=null,buf=null;
+   try{var AC=window.AudioContext||window.webkitAudioContext;ac=new AC();var sc=ac.createMediaStreamSource(stream);an=ac.createAnalyser();an.fftSize=1024;sc.connect(an);buf=new Uint8Array(an.fftSize)}catch(e){an=null}
+   mtimer=setInterval(function(){if(!an)return;an.getByteTimeDomainData(buf);var mx=0;for(var i=0;i<buf.length;i++){var v=Math.abs(buf[i]-128)/128;if(v>mx)mx=v}if(mx>0.06)loud++},100);
+   mr.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data)};
+   mr.onstop=function(){var dur=Date.now()-t0;stopMic();try{if(ac)ac.close()}catch(e){}
+    rb.textContent=(mrec[idx]&&mrec[idx].url)?"🎤 다시 녹음":"🎤 녹음하기";
+    if(dur<1200||(an&&loud<3)){mfail++;st.textContent=dur<1200?"너무 짧아요. 끝까지 따라 말해 봐요!":"소리가 잘 안 들렸어요. 마이크 가까이에서 크게 말해 봐요!";if(mfail>=3)fb.hidden=false;return}
+    var blob=new Blob(chunks,{type:mr.mimeType||"audio/webm"});if(mrec[idx]&&mrec[idx].url)URL.revokeObjectURL(mrec[idx].url);
+    mrec[idx]={url:URL.createObjectURL(blob)};mfail=0;
+    if(idx===mi){st.textContent="👍 잘했어요! 내 목소리를 들어 보세요.";pl.disabled=false;nx.disabled=false}};
+   mrecorder=mr;mr.start();rb.textContent="⏹ 멈추기";st.textContent="🔴 녹음 중이에요! 크게 따라 말해요.";mauto=setTimeout(stopRec,12000)
+  },function(){nomic()})};
+ pl.onclick=function(){stopPlay();if(!(mrec[idx]&&mrec[idx].url))return;var au=new Audio(mrec[idx].url);mplay=au;var pr=au.play();if(pr&&pr.catch)pr.catch(function(){})};
+ fb.onclick=function(){mrec[idx]={url:null,skip:true};fb.hidden=true;nx.disabled=false;st.textContent="좋아요, 다음으로 가요!"};
+ nx.onclick=function(){mi++;view()};
+ var r4=el("div","row c");r4.appendChild(rb);r4.appendChild(pl);c.appendChild(r4);c.appendChild(st);
+ var r5=el("div","row c");r5.style.marginTop="10px";r5.appendChild(fb);c.appendChild(r5);
+ var r3=el("div","row c");r3.style.marginTop="10px";
+ if(mi>0){var bk=el("button","alt","◀ 이전");bk.onclick=function(){mi--;view()};r3.appendChild(bk)}
+ r3.appendChild(nx);c.appendChild(r3);
+ c.appendChild(el("div","hint","🎤 녹음은 이 화면에서만 들을 수 있어요. 저장되거나 전송되지 않아요."));
+ var hm2=el("div","row c");hm2.style.marginTop="10px";var h2=el("button","alt","🎟️ 매표소로");h2.style.minHeight="40px";h2.onclick=function(){step=0;view()};hm2.appendChild(h2);c.appendChild(hm2);
+ a.appendChild(c);say(m[1],null,.7)}
+/* 저장 */
+function saveRec(L,m){
+ var rec={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:F.name.trim(),lv:LV[F.lv],ts:Date.now(),dt:new Date().toLocaleDateString("ko-KR"),text:L.join("\n")};
+ var a=loc();a.unshift(rec);locSave(a);saved=true;var got=award(rec.name,F.lv);rec.week=weekKey();rec.day=dayKey();sendRemote(rec);drawPodium();setTimeout(function(){loadRemote(function(j){if(j&&j.weekly){remote=j;drawPodium()}})},2500);var cm=$("coinmsg");if(cm){cm.textContent=got?("🪙 +"+got+" 코인! 이번 주 "+coinsOf(rec.name,weekKey())+"코인"):("오늘은 "+CAP+"번까지 코인을 받아요. 내일 또 만나요! 🌙");cm.className="coinpop on"}
+ if(db){db.doc("prayers/"+rec.id).set(rec).then(function(){m.textContent="저장했어요 ✓ 선생님 기록에도 전해졌어요!"},function(){m.textContent="이 기기에 저장했어요 ✓"})}
+ else m.textContent="이 기기에 저장했어요 ✓";}
+
+/* 선생님 */
+function recs(){var mp={};loc().forEach(function(r){mp[r.id]=r});dbRecs.forEach(function(r){mp[r.id]=r});var a=Object.keys(mp).map(function(k){return mp[k]});a.sort(function(x,y){return y.ts-x.ts});return a}
+function fmt(r){return r.name+" ("+r.lv+") · "+(r.dt||new Date(r.ts).toLocaleDateString("ko-KR"))+"\n"+r.text}
+function drawT(){
+ var p=$("tp");p.textContent="";if(!tOpen){p.hidden=true;return}p.hidden=false;var c=el("div","card");c.appendChild(el("div","ride","🔒 선생님 기록"));
+ if(!tOk&&!isEd){var pin=null;try{pin=localStorage.getItem(PK)}catch(e){}
+  c.appendChild(el("div","ko",pin?"선생님 비밀번호를 입력해요.":"처음이에요. 선생님 비밀번호(숫자 4자리 이상)를 정해요. 이 기기에만 저장돼요."));
+  var i=el("input");i.type="password";i.inputMode="numeric";i.autocomplete="off";i.style.margin="8px 0";c.appendChild(i);var m=el("div","hint");
+  var b=el("button",null,pin?"열기":"정하고 열기");b.onclick=function(){var v=i.value.trim();if(pin){if(v===pin){tOk=true;drawT()}else m.textContent="비밀번호가 달라요."}else{if(!/^\d{4,}$/.test(v)){m.textContent="숫자 4자리 이상으로 해요.";return}try{localStorage.setItem(PK,v)}catch(e){}tOk=true;drawT()}};
+  c.appendChild(b);c.appendChild(m);p.appendChild(c);return}
+ if(isEd&&db&&!sub){try{sub=db.collection("prayers").orderBy("ts","desc").onSnapshot(function(s){dbRecs=s.docs.map(function(d){var x=d.data();x.id=d.id;return x});drawT()},function(){})}catch(e){}}
+ var all=recs(),shown=all.filter(function(r){return flt<0||r.lv===LV[flt]});
+ c.appendChild(el("div","ko",(isEd&&db?"모든 기기의 기록과 이 기기의 기록이 함께 보여요. ":"이 기기에 저장된 기록만 보여요. ")+"총 "+all.length+"개"));
+ var det=el("details");det.appendChild(el("summary",null,"📥 아이들이 보낸 기도 붙여넣기"));var ta=document.createElement("textarea");ta.style.cssText="width:100%;min-height:110px;margin:8px 0;font:inherit;color:inherit;background:var(--card);border:3px solid var(--line);border-radius:14px;padding:10px";ta.placeholder="카톡이나 문자로 받은 [해피스쿨 기도] 글을 여러 개 한꺼번에 붙여 넣어도 돼요.";det.appendChild(ta);var im=el("button","t","기록에 넣기"),im2=el("span","hint");im.onclick=function(){var n=importTxt(ta.value);im2.textContent=n?n+"개를 넣었어요.":"넣을 기도를 찾지 못했어요. 이미 있는 기록일 수 있어요.";if(n){ta.value="";setTimeout(drawT,700)}};det.appendChild(im);det.appendChild(im2);c.appendChild(det);
+ var fl=el("div","row");fl.style.margin="8px 0";["전체"].concat(LV).forEach(function(n,k){var b=el("button",flt===k-1?"b":"alt",n);b.style.minHeight="40px";b.style.padding="4px 12px";b.onclick=function(){flt=k-1;drawT()};fl.appendChild(b)});c.appendChild(fl);
+ var tx=shown.map(fmt).join("\n\n");var ac=el("div","row");var cp=el("button","t","복사");cp.onclick=function(){var ok=function(){cp.textContent="복사했어요 ✓"};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(tx).then(ok,function(){});};ac.appendChild(cp);
+ if(dl){var d=el("button","b",".txt 저장");d.onclick=function(){dl.save({filename:"해피스쿨_학생기도.txt",data:tx}).catch(function(){})};ac.appendChild(d)}
+ var cl=el("button","alt","닫기");cl.onclick=function(){tOpen=false;drawT()};ac.appendChild(cl);c.appendChild(ac);
+ if(!shown.length)c.appendChild(el("div","hint","아직 기록이 없어요."));
+ shown.forEach(function(r){var d=el("div","rec");d.appendChild(el("b",null,r.name+" "));d.appendChild(el("span","ko",r.lv+" · "+(r.dt||new Date(r.ts).toLocaleDateString("ko-KR"))));d.appendChild(el("pre",null,r.text));
+  var rw=el("div","row");var pl=el("button","alt","🔊 듣기");pl.style.minHeight="40px";pl.onclick=function(){F=F||{};var lv=F.lv;F.lv=1;playAll(r.text.split("\n"));F.lv=lv};rw.appendChild(pl);
+  var del=el("button","alt",delId===r.id?"정말 지울까요?":"지우기");del.style.minHeight="40px";del.onclick=function(){if(delId!==r.id){delId=r.id;drawT();return}
+   locSave(loc().filter(function(x){return x.id!==r.id}));dbRecs=dbRecs.filter(function(x){return x.id!==r.id});if(isEd&&db)db.doc("prayers/"+r.id).delete().catch(function(){});delId="";drawT()};rw.appendChild(del);d.appendChild(rw);c.appendChild(d)});
+ p.appendChild(c)}
+$("lbbtn").onclick=openLb;
+$("tbtn").onclick=function(){tOpen=!tOpen;drawT();if(tOpen)$("tp").scrollIntoView({behavior:"smooth"})};
+
+reset();view();drawPodium();loadRemote(function(j){if(j&&j.weekly){remote=j;drawPodium()}});
+$("podium").onclick=openLb;$("podium").onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();openLb()}};
+try{if(window.claude&&claude.use){
+ claude.use("db").then(function(d){db=d;if(tOpen)drawT()}).catch(function(){});
+ claude.use("user").then(function(u){return u?u.isOwner():false}).then(function(v){isEd=!!v;$("tbtn").hidden=!isEd;if(!isEd)tOpen=false;drawT()}).catch(function(){});
+ claude.use("downloads").then(function(d){dl=d;if(tOpen)drawT()}).catch(function(){})}}catch(e){}
+})();
+</script>
+</body>
+</html>
