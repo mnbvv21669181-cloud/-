@@ -149,9 +149,17 @@ function el(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x!=null
 function reset(){F={name:"",lv:-1,t:[],h:[],q:["",""]};saved=false}
 function loc(){try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}}
 function locSave(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}
-function pickVoice(){try{var v=speechSynthesis.getVoices().filter(function(x){return /^en[-_]US/i.test(x.lang)});var pref=/(samantha|ava|allison|zira|aria|jenny|google us english|female)/i;return v.filter(function(x){return pref.test(x.name)})[0]||v[0]||null}catch(e){return null}}
-function say(t,cb,r){var my=++tok;if(!("speechSynthesis" in window)){if(cb)cb();return}
- try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=r||.8;u.pitch=1.5;var vv=pickVoice();if(vv)u.voice=vv;var f=function(){if(my===tok&&cb)cb()};u.onend=f;u.onerror=f;speechSynthesis.speak(u)}catch(e){if(cb)cb()}}
+function pickVoice(){try{var all=speechSynthesis.getVoices(),v=all.filter(function(x){return /^en[-_]?US|^eng[-_]?US/i.test(x.lang)});if(!v.length)v=all.filter(function(x){return /^en/i.test(x.lang)});var pref=/(samantha|ava|allison|zira|aria|jenny|google us english|female)/i;return v.filter(function(x){return pref.test(x.name)})[0]||v[0]||null}catch(e){return null}}
+try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=function(){}}catch(e){}
+var sndMsg=null,SNDM="소리가 안 나요? 휴대폰 미디어 볼륨을 올리고, 크롬이나 삼성 인터넷으로 열어 주세요 🔊";
+function sndHint(m){try{if(!sndMsg){sndMsg=document.createElement("div");sndMsg.style.cssText="position:fixed;left:12px;right:12px;bottom:16px;z-index:99;background:#2b2350;color:#fff;border:3px solid #ffb703;border-radius:16px;padding:12px 14px;font-size:16px;text-align:center;box-shadow:0 6px 0 rgba(0,0,0,.25)";document.body.appendChild(sndMsg)}sndMsg.textContent=m;sndMsg.style.display="block";clearTimeout(sndMsg._t);sndMsg._t=setTimeout(function(){sndMsg.style.display="none"},7000)}catch(e){}}
+function say(t,cb,r){var my=++tok,f=function(){if(my===tok&&cb)cb()};
+ if(!("speechSynthesis" in window)){sndHint("이 화면에서는 소리가 나오지 않아요. 크롬이나 삼성 인터넷에서 열어 주세요 🔊");f();return}
+ try{speechSynthesis.cancel();if(speechSynthesis.resume)speechSynthesis.resume()}catch(e){}
+ setTimeout(function(){if(my!==tok)return;try{var u=new SpeechSynthesisUtterance(t),st=false;u.lang="en-US";u.rate=r||.8;u.pitch=1.5;u.volume=1;var vv=pickVoice();if(vv){u.voice=vv;u.lang=vv.lang}
+  u.onstart=function(){st=true};u.onend=f;u.onerror=function(e){if(!e||(e.error!=="canceled"&&e.error!=="interrupted"))sndHint(SNDM);f()};
+  speechSynthesis.speak(u);
+  setTimeout(function(){if(my===tok&&!st&&!speechSynthesis.speaking)sndHint(SNDM)},2500)}catch(e){f()}},120)}
 function shareText(L){return["[해피스쿨 기도]","이름: "+F.name.trim(),"조: "+LV[F.lv],"날짜: "+new Date().toLocaleDateString("ko-KR")].concat(L).join("\n")}
 function hash(x){var h=5381;for(var i=0;i<x.length;i++)h=((h<<5)+h+x.charCodeAt(i))|0;return(h>>>0).toString(36)}
 function importTxt(t){var ps=t.split("[해피스쿨 기도]").slice(1),a=loc(),have={},n=0;a.forEach(function(r){have[r.id]=1});
@@ -353,6 +361,16 @@ try{if(window.claude&&claude.use){
  claude.use("user").then(function(u){return u?u.isOwner():false}).then(function(v){isEd=!!v;$("tbtn").hidden=!isEd;if(!isEd)tOpen=false;drawT()}).catch(function(){});
  claude.use("downloads").then(function(d){dl=d;if(tOpen)drawT()}).catch(function(){})}}catch(e){}
 })();
+</script>
+<script>
+(function(){var ua=navigator.userAgent||"";if(!/KAKAOTALK/i.test(ua))return;
+var u="kakaotalk://web/openExternal?url="+encodeURIComponent(location.href.split("#")[0]);
+function open_(){location.href=u}
+try{if(!sessionStorage.getItem("kko")){sessionStorage.setItem("kko","1");setTimeout(open_,300)}}catch(e){}
+var d=document.createElement("div");d.style.cssText="position:sticky;top:0;z-index:99;background:#2b2350;color:#fff;border-bottom:4px solid #ffb703;padding:10px 12px;text-align:center;font-size:16px;line-height:1.4";
+d.innerHTML="🔊 소리가 나오려면 <b>크롬·삼성 인터넷</b>에서 열어야 해요<br>";
+var b=document.createElement("button");b.textContent="다른 브라우저로 열기";b.style.cssText="margin-top:6px;min-height:40px;padding:6px 16px;font-size:16px";b.onclick=open_;d.appendChild(b);
+document.body.insertBefore(d,document.body.firstChild)})();
 </script>
 </body>
 </html>
