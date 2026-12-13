@@ -149,14 +149,14 @@ function el(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x!=null
 function reset(){F={name:"",lv:-1,t:[],h:[],q:["",""]};saved=false}
 function loc(){try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}}
 function locSave(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}
-function pickVoice(){try{var all=speechSynthesis.getVoices(),v=all.filter(function(x){return /^en[-_]?US|^eng[-_]?US/i.test(x.lang)});if(!v.length)v=all.filter(function(x){return /^en/i.test(x.lang)});var pref=/(samantha|ava|allison|zira|aria|jenny|google us english|female)/i;return v.filter(function(x){return pref.test(x.name)})[0]||v[0]||null}catch(e){return null}}
+function pickVoice(){try{var all=speechSynthesis.getVoices(),v=all.filter(function(x){return /^en[-_]?US|^eng[-_]?US/i.test(x.lang)});if(!v.length)v=all.filter(function(x){return /^en/i.test(x.lang)});var pref=/(google us english|samantha|ava|allison|aria|jenny|zira|joanna|salli|female)/i;return v.filter(function(x){return pref.test(x.name)})[0]||v[0]||null}catch(e){return null}}
 try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=function(){}}catch(e){}
 var sndMsg=null,SNDM="소리가 안 나요? 휴대폰 미디어 볼륨을 올리고, 크롬이나 삼성 인터넷으로 열어 주세요 🔊";
 function sndHint(m){try{if(!sndMsg){sndMsg=document.createElement("div");sndMsg.style.cssText="position:fixed;left:12px;right:12px;bottom:16px;z-index:99;background:#2b2350;color:#fff;border:3px solid #ffb703;border-radius:16px;padding:12px 14px;font-size:16px;text-align:center;box-shadow:0 6px 0 rgba(0,0,0,.25)";document.body.appendChild(sndMsg)}sndMsg.textContent=m;sndMsg.style.display="block";clearTimeout(sndMsg._t);sndMsg._t=setTimeout(function(){sndMsg.style.display="none"},7000)}catch(e){}}
 function say(t,cb,r){var my=++tok,f=function(){if(my===tok&&cb)cb()};
  if(!("speechSynthesis" in window)){sndHint("이 화면에서는 소리가 나오지 않아요. 크롬이나 삼성 인터넷에서 열어 주세요 🔊");f();return}
  try{speechSynthesis.cancel();if(speechSynthesis.resume)speechSynthesis.resume()}catch(e){}
- setTimeout(function(){if(my!==tok)return;try{var u=new SpeechSynthesisUtterance(t),st=false;u.lang="en-US";u.rate=r||.8;u.pitch=1.5;u.volume=1;var vv=pickVoice();if(vv){u.voice=vv;u.lang=vv.lang}
+ setTimeout(function(){if(my!==tok)return;try{var u=new SpeechSynthesisUtterance(t),st=false;u.lang="en-US";u.rate=r||.85;u.pitch=1.12;u.volume=1;var vv=pickVoice();if(vv){u.voice=vv;u.lang=vv.lang}
   u.onstart=function(){st=true};u.onend=f;u.onerror=function(e){if(!e||(e.error!=="canceled"&&e.error!=="interrupted"))sndHint(SNDM);f()};
   speechSynthesis.speak(u);
   setTimeout(function(){if(my===tok&&!st&&!speechSynthesis.speaking)sndHint(SNDM)},2500)}catch(e){f()}},120)}
