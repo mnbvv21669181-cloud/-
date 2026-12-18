@@ -264,11 +264,29 @@ function letter(after,force){var n=F.name.trim();if(!n){after();return}var key="
  env.onclick=open;env.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}};ov.appendChild(env);document.body.appendChild(ov)}
 function sendRemote(rec){if(!ENDPOINT)return;try{fetch(ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(rec)}).catch(function(){})}catch(e){}}
 function loadRemote(cb){if(!ENDPOINT){cb(null);return}try{fetch(ENDPOINT+"?week="+weekKey()).then(function(r){return r.json()}).then(function(j){try{if(j&&j.weekly)localStorage.setItem("hs-prayer-board-v1",JSON.stringify({week:weekKey(),data:j}))}catch(e){}cb(j)},function(){cb(null)})}catch(e){cb(null)}}
+function isT(n){return /(샘|쌤)$/.test(String(n).trim())}
+function drawTeams(c){var wk=(remote?remote.weekly:tally(cload(),weekKey()))||[],tt=(remote?remote.total:tally(cload(),null))||[],G={};
+ LV.forEach(function(n){G[n]={n:n,m:{},s:0}});
+ tt.forEach(function(r){if(!G[r.lv])return;G[r.lv].m[nk(r.name)]=1});
+ wk.forEach(function(r){if(!G[r.lv])return;G[r.lv].m[nk(r.name)]=1;G[r.lv].s+=r.c});
+ var a=LV.map(function(n){var g=G[n];g.cnt=Object.keys(g.m).length;g.avg=g.cnt?Math.round(g.s/g.cnt):0;return g}),mx=0,mc=0;
+ a.forEach(function(g){if(g.cnt>mc)mc=g.cnt});
+ var big=a.filter(function(g){return mc>0&&g.cnt===mc}).map(function(g){return g.n});
+ a.sort(function(x,y){return y.avg-x.avg||y.s-x.s||y.cnt-x.cnt});a.forEach(function(g){if(g.avg>mx)mx=g.avg});
+ c.appendChild(el("div","hint","조 대항전! 이번 주 조 전체 코인을 조원 수로 나눈 '인당 평균'으로 순위를 정해요. 우리 조 친구가 모두 참여할수록 평균이 올라가요 🤝"));
+ if(big.length){var bx=el("div","msg","👥 친구가 제일 많은 조: "+big.join(", ")+" ("+mc+"명)");c.appendChild(bx)}
+ var rk=0,pv=null;
+ a.forEach(function(g){if(g.avg!==pv){rk++;pv=g.avg}var d=el("div","rank"),pos=el("span","pos",g.cnt?(["🥇","🥈","🥉"][rk-1]||String(rk)):"–");d.appendChild(pos);
+  var mid=el("div","nm");mid.appendChild(el("div",null,g.n));var sm=el("small","ko","👥 "+g.cnt+"명 · 합계 🪙 "+g.s);mid.appendChild(sm);
+  var bar=el("div","mbar"),fl=el("i");fl.style.width=(mx?Math.round(g.avg/mx*100):0)+"%";bar.appendChild(fl);mid.appendChild(bar);d.appendChild(mid);
+  d.appendChild(el("span","cn","🪙 "+g.avg));c.appendChild(d)});
+ c.appendChild(el("div","hint","오른쪽 숫자는 인당 평균 코인이에요."))}
 function drawLb(){
  var p=$("lb");p.textContent="";if(!lbOpen){p.hidden=true;return}p.hidden=false;
  var c=el("div","card");c.appendChild(el("div","ride","🏆 코인 랭킹"));
  var tb=el("div","row");tb.style.margin="6px 0";
- ["이번 주","전체"].forEach(function(n,k){var b=el("button",lbTab===k?"b":"alt",n);b.style.minHeight="44px";b.onclick=function(){lbTab=k;drawLb()};tb.appendChild(b)});c.appendChild(tb);
+ ["이번 주","전체","🤝 조 대항전"].forEach(function(n,k){var b=el("button",lbTab===k?"b":"alt",n);b.style.minHeight="44px";b.onclick=function(){lbTab=k;drawLb()};tb.appendChild(b)});c.appendChild(tb);
+ if(lbTab===2){drawTeams(c);var cl2=el("button","alt","닫기");cl2.style.marginTop="10px";cl2.onclick=function(){lbOpen=false;drawLb()};c.appendChild(cl2);p.appendChild(c);return}
  var src=remote?(lbTab===0?remote.weekly:remote.total):null,rows=src||tally(cload(),lbTab===0?weekKey():null);
  c.appendChild(el("div","hint",(src?"접속한 모든 친구들의 기록이에요. ":"이 기기에서 모은 기록이에요. ")+(lbTab===0?"매주 월요일에 새로 시작해요! ":"지금까지 모은 코인이에요. ")+"두 미션의 코인이 합쳐져요. 기도미션 1번 = 🪙 "+PER+", 하루 "+CAP+"번까지!"+(missionOn()?" ⭐주기도문 미션 = 🪙 "+MPER+" (하루 "+MCAP+"번)":"")));
  var me=nk(F&&F.name);
